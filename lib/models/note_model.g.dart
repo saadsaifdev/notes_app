@@ -47,4 +47,4 @@ class NoteModelAdapter extends TypeAdapter<NoteModel> {
       other is NoteModelAdapter &&
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
-}
+} 
