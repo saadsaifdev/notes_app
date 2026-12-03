@@ -7,4 +7,16 @@ class SimpleBlocObserver extends BlocObserver {
     super.onChange(bloc, change);
     debugPrint('${bloc.runtimeType} $change');
   }
+             
+  @override
+void onCreate(BlocBase<dynamic> bloc) {
+  super.onCreate(bloc);
+  debugPrint('onCreate -- ${bloc.runtimeType}');
+}
+
+@override
+void onClose(BlocBase<dynamic> bloc) {
+  super.onClose(bloc);
+  debugPrint('onClose -- ${bloc.runtimeType}');
+}
 }
