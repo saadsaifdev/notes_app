@@ -1,4 +1,7 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:notes_app/cubit/add_note_cubit.dart';
+import 'package:notes_app/models/note_model.dart';
 import 'package:notes_app/widgets/custom_button.dart';
 import 'package:notes_app/widgets/custom_text_field.dart';
 
@@ -38,17 +41,25 @@ class _AddNoteFormState extends State<AddNoteForm> {
           ),
           SizedBox(height: 30),
           CustomButton(
-            onTap: () {
+           onTap: () {
               if (formKey.currentState!.validate()) {
                 formKey.currentState!.save();
+
+                var noteModel = NoteModel(
+                  title: title!,
+                  subTitle: subTitle!,
+                  date: DateTime.now().toString(),
+                  color: Colors.blue.toARGB32(),
+                );
+
+                BlocProvider.of<AddNoteCubit>(context).addNote(noteModel);
               } else {
-                setState(() {
-                  autovalidateMode = AutovalidateMode.always;
-                });
+                autovalidateMode = AutovalidateMode.always;
+                setState(() {});
               }
             },
           ),
-          SizedBox(height: 60),
+          const SizedBox(height: 16),
         ],
       ),
     );
