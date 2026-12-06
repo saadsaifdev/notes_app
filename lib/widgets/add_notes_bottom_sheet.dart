@@ -19,9 +19,15 @@ class AddNotesBottomSheet extends StatelessWidget {
             Navigator.pop(context);
           }
         },
-        child: const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16),
-          child: SingleChildScrollView(child: AddNoteForm()),
+        child: Padding(
+          padding: EdgeInsets.only(
+            right: 16,
+            left: 16,
+            bottom: MediaQuery.of(context).viewInsets.bottom + 16,
+          ),
+          child: const SingleChildScrollView(
+            child: AddNoteForm(),
+          ),
         ),
       ),
     );

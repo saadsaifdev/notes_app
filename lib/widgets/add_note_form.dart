@@ -28,6 +28,7 @@ class _AddNoteFormState extends State<AddNoteForm> {
           return AbsorbPointer(
             absorbing: state is AddNoteLoading,
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
                 const SizedBox(height: 40),
                 CustomTextField(
