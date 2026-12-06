@@ -17,55 +17,59 @@ class _AddNoteFormState extends State<AddNoteForm> {
   AutovalidateMode autovalidateMode = AutovalidateMode.disabled;
 
   String? title, subTitle;
+
   @override
   Widget build(BuildContext context) {
     return Form(
       key: formKey,
       autovalidateMode: autovalidateMode,
-      child: Column(
-        children: [
-          SizedBox(height: 40),
-          CustomTextField(
-            hintText: "Enter title",
-            onSaved: (value) {
-              title = value;
-            },
-          ),
-          SizedBox(height: 35),
-          CustomTextField(
-            hintText: "Enter content",
-            maxLines: 7,
-            onSaved: (value) {
-              subTitle = value;
-            },
-          ),
-          SizedBox(height: 30),
-          BlocBuilder<AddNoteCubit, AddNoteState >(
-            builder: (context, state) {
-              return CustomButton(
-                isLoading: state is AddNoteLoading ? true : false,
-                onTap: () {
-                  if (formKey.currentState!.validate()) {
-                    formKey.currentState!.save();
+      child: BlocBuilder<AddNoteCubit, AddNoteState>(
+        builder: (context, state) {
+          return AbsorbPointer(
+            absorbing: state is AddNoteLoading,
+            child: Column(
+              children: [
+                const SizedBox(height: 40),
+                CustomTextField(
+                  hintText: "Enter title",
+                  onSaved: (value) {
+                    title = value;
+                  },
+                ),
+                const SizedBox(height: 35),
+                CustomTextField(
+                  hintText: "Enter content",
+                  maxLines: 7,
+                  onSaved: (value) {
+                    subTitle = value;
+                  },
+                ),
+                const SizedBox(height: 30),
+                CustomButton(
+                  isLoading: state is AddNoteLoading,
+                  onTap: () {
+                    if (formKey.currentState!.validate()) {
+                      formKey.currentState!.save();
 
-                    var noteModel = NoteModel(
-                      title: title!,
-                      subTitle: subTitle!,
-                      date: DateTime.now().toString(),
-                      color: Colors.blue.toARGB32(),
-                    );
+                      var noteModel = NoteModel(
+                        title: title!,
+                        subTitle: subTitle!,
+                        date: DateTime.now().toString(),
+                        color: Colors.blue.toARGB32(),
+                      );
 
-                    BlocProvider.of<AddNoteCubit>(context).addNote(noteModel);
-                  } else {
-                    autovalidateMode = AutovalidateMode.always;
-                    setState(() {});
-                  }
-                },
-              );
-            },
-          ),
-          const SizedBox(height: 16),
-        ],
+                      BlocProvider.of<AddNoteCubit>(context).addNote(noteModel);
+                    } else {
+                      autovalidateMode = AutovalidateMode.always;
+                      setState(() {});
+                    }
+                  },
+                ),
+                const SizedBox(height: 16),
+              ],
+            ),
+          );
+        },
       ),
     );
   }
