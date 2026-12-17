@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:notes_app/cubit/add_note_cubit.dart';
+import 'package:notes_app/cubit/notes_cubit.dart';
 import 'package:notes_app/widgets/add_note_form.dart';
-
+ 
 class AddNotesBottomSheet extends StatelessWidget {
   const AddNotesBottomSheet({super.key});
 
@@ -16,6 +17,7 @@ class AddNotesBottomSheet extends StatelessWidget {
             debugPrint('Failed: ${state.errMessage}');
           }
           if (state is AddNoteSuccess) {
+            BlocProvider.of<NotesCubit>(context).fetchAllNotes();
             Navigator.pop(context);
           }
         },
@@ -25,9 +27,7 @@ class AddNotesBottomSheet extends StatelessWidget {
             left: 16,
             bottom: MediaQuery.of(context).viewInsets.bottom + 16,
           ),
-          child: const SingleChildScrollView(
-            child: AddNoteForm(),
-          ),
+          child: const SingleChildScrollView(child: AddNoteForm()),
         ),
       ),
     );
